@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Paperwork on autopilot — Indian rent agreement checker</title>
+<style>body{font-family:system-ui,sans-serif;max-width:860px;margin:40px auto;padding:0 20px;line-height:1.55;color:#16233a}table{border-collapse:collapse}td,th{border:1px solid #b9c6da;padding:8px 14px}.flag{background:#fff1e8;border:1px solid #e08a5a;padding:14px;border-radius:10px}</style></head><body>
+<h1>Paperwork on autopilot</h1><p><b>Indian rent agreement checker — Patram Innovision Hackathon, Track 1 (BharatGen Playground).</b></p>
+<p>Upload a rent agreement (PDF/photo, English + Malayalam/Hindi, stamps, handwriting). Patram 1.5 reads it — every field with the clause quoted as evidence, null rather than a guess. Fourteen deterministic risk rules then flag missing stamps/signatures, words-vs-figures mismatch, excessive deposit, long terms without registration note, one-sided notice, contradictory dates and more. Output: plain-language checklist + structured JSON. Document checking, not legal advice.</p>
+<h2>Measured evaluation (18 synthetic cases, ground truth, one harness)</h2>
+<table><tr><th>System</th><th>Field accuracy</th><th>Flag precision</th><th>Flag recall</th><th>F1</th></tr>
+<tr><td>Regex baseline</td><td>198/198</td><td>100%</td><td>68.75% (11/16)</td><td>0.8148</td></tr>
+<tr><td><b>Patram workflow</b></td><td><b>198/198</b></td><td><b>84.2%</b></td><td><b>100% (16/16)</b></td><td><b>0.9143</b></td></tr></table>
+<p>Patram caught all five semantic flags the baseline missed. Three false positives from over-reading, and the Malayalam summary attempt returned garbled text — both reported honestly in the write-up.</p>
+<div class="flag"><b>Demo flag (case04, measured):</b> rent Rs.30,000 in figures vs “Rupees Twenty Five Thousand only” in words → <code>rent_words_figures_mismatch</code>.</div>
+<p>Reproduce: <code>python3 evaluate.py</code> (baseline) · <code>python3 evaluate.py predictions.json</code> (Patram). Synthetic documents only — no real personal data. AI assistance disclosed.</p>
+</body></html>

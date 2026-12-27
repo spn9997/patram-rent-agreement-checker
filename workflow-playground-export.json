@@ -1,0 +1,33 @@
+{
+  "id": "nubp6gf",
+  "name": "Patram rent agreement check",
+  "blocks": [
+    {
+      "id": "gxoe4mi",
+      "type": "document",
+      "title": "Document 1",
+      "expected": "Indian rent agreement",
+      "verify": false,
+      "onMismatch": "stop",
+      "sample": null,
+      "fileName": "case04_words_figures_mismatch.png",
+      "after": []
+    },
+    {
+      "id": "x0pvtt2",
+      "type": "ask",
+      "title": "Question 1",
+      "doc": "gxoe4mi",
+      "pages": {
+        "mode": "first",
+        "list": ""
+      },
+      "prompt": "Read this Indian rent agreement carefully, including handwritten notes, stamps, signatures and any Malayalam/Hindi text. Extract ONLY what is present; use null for anything absent or illegible, never guess. Return JSON with keys: landlord, tenant, property, rent_inr, rent_in_words, deposit_inr, duration_months, notice_days, landlord_notice_days, tenant_notice_days, escalation_pct, stamp_attached (bool), both_signed (bool), start_date, end_date, handwritten_notes, mixed_language_text, illegible_sections, role_inconsistencies. Quote the exact clause text supporting each field in an 'evidence' object.",
+      "useEarlier": false,
+      "when": null,
+      "after": [
+        "gxoe4mi"
+      ]
+    }
+  ]
+}

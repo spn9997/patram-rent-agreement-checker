@@ -1,0 +1,324 @@
+{
+  "case04_words_figures_mismatch": {
+    "fields": {
+      "landlord": "Kiran Reddy",
+      "tenant": "Meera Joshi",
+      "rent_inr": 30000,
+      "deposit_inr": 90000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-03-01",
+      "end_date": "2027-01-31"
+    },
+    "flags": [
+      "rent_words_figures_mismatch"
+    ]
+  },
+  "case01_clean": {
+    "fields": {
+      "landlord": "Anita Rao",
+      "tenant": "Rahul Menon",
+      "rent_inr": 25000,
+      "deposit_inr": 75000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": []
+  },
+  "case02_missing_signature": {
+    "fields": {
+      "landlord": "Vikram Shah",
+      "tenant": "Priya Nair",
+      "rent_inr": 32000,
+      "deposit_inr": 96000,
+      "duration_months": 11,
+      "notice_days": 60,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": false,
+      "start_date": "2026-02-01",
+      "end_date": "2026-12-31"
+    },
+    "flags": [
+      "missing_signature"
+    ]
+  },
+  "case03_missing_stamp": {
+    "fields": {
+      "landlord": "Sunita Iyer",
+      "tenant": "Arjun Pillai",
+      "rent_inr": 28000,
+      "deposit_inr": 56000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 0,
+      "stamp_attached": false,
+      "both_signed": true,
+      "start_date": "2026-01-15",
+      "end_date": "2026-12-14"
+    },
+    "flags": [
+      "missing_stamp"
+    ]
+  },
+  "case05_24_months": {
+    "fields": {
+      "landlord": "Deepak Verma",
+      "tenant": "Sana Khan",
+      "rent_inr": 45000,
+      "deposit_inr": 135000,
+      "duration_months": 24,
+      "notice_days": 90,
+      "escalation_pct": 8,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2027-12-31"
+    },
+    "flags": [
+      "duration_over_11_months_no_registration"
+    ]
+  },
+  "case06_no_notice": {
+    "fields": {
+      "landlord": "Lakshmi Das",
+      "tenant": "Nikhil Bose",
+      "rent_inr": 22000,
+      "deposit_inr": 44000,
+      "duration_months": 11,
+      "notice_days": null,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-04-01",
+      "end_date": "2027-02-28"
+    },
+    "flags": [
+      "missing_notice_period"
+    ]
+  },
+  "case07_no_escalation": {
+    "fields": {
+      "landlord": "Manoj Gupta",
+      "tenant": "Divya Singh",
+      "rent_inr": 35000,
+      "deposit_inr": 105000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": null,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": [
+      "missing_escalation_clause"
+    ]
+  },
+  "case08_handwritten_amendment": {
+    "fields": {
+      "landlord": "Ramesh Patil",
+      "tenant": "Kavya Rao",
+      "rent_inr": 50000,
+      "deposit_inr": 150000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-02-01",
+      "end_date": "2026-12-31"
+    },
+    "flags": [
+      "handwritten_amendment_single_initial"
+    ]
+  },
+  "case09_low_quality_scan": {
+    "fields": {
+      "landlord": "Farah Ali",
+      "tenant": "Joseph Thomas",
+      "rent_inr": 18000,
+      "deposit_inr": 36000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": [
+      "handwritten_amendment_single_initial",
+      "party_role_inconsistency",
+      "low_quality_scan"
+    ]
+  },
+  "case10_malayalam_mixed": {
+    "fields": {
+      "landlord": "Bindu Nair",
+      "tenant": "Anoop Kumar",
+      "rent_inr": 20000,
+      "deposit_inr": 60000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": []
+  },
+  "case11_hindi_mixed": {
+    "fields": {
+      "landlord": "Rajesh Kumar",
+      "tenant": "Pooja Sharma",
+      "rent_inr": 16000,
+      "deposit_inr": 32000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": []
+  },
+  "case12_expired": {
+    "fields": {
+      "landlord": "Geeta Menon",
+      "tenant": "Varun Das",
+      "rent_inr": 24000,
+      "deposit_inr": 72000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2024-01-01",
+      "end_date": "2024-11-30"
+    },
+    "flags": [
+      "expired_agreement"
+    ]
+  },
+  "case13_swapped_parties": {
+    "fields": {
+      "landlord": "Harish Rao",
+      "tenant": "Neha Kapoor",
+      "rent_inr": 40000,
+      "deposit_inr": 120000,
+      "duration_months": 11,
+      "notice_days": 60,
+      "escalation_pct": 7,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": [
+      "party_role_inconsistency"
+    ]
+  },
+  "case14_blank_fields": {
+    "fields": {
+      "landlord": "Imran Sheikh",
+      "tenant": "Ritu Malhotra",
+      "rent_inr": null,
+      "deposit_inr": null,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": [
+      "blank_rent",
+      "blank_deposit"
+    ]
+  },
+  "case15_contradictory_dates": {
+    "fields": {
+      "landlord": "Suresh Nair",
+      "tenant": "Anjali Pillai",
+      "rent_inr": 21000,
+      "deposit_inr": 63000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-06-01",
+      "end_date": "2026-05-31"
+    },
+    "flags": [
+      "date_inconsistency",
+      "party_role_inconsistency"
+    ]
+  },
+  "case16_deposit_high": {
+    "fields": {
+      "landlord": "Naveen Chandra",
+      "tenant": "Shreya Iyer",
+      "rent_inr": 30000,
+      "deposit_inr": 180000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": [
+      "deposit_above_3x_rent"
+    ]
+  },
+  "case17_notice_asymmetry": {
+    "fields": {
+      "landlord": "Prakash Jha",
+      "tenant": "Tanvi Desai",
+      "rent_inr": 27000,
+      "deposit_inr": 81000,
+      "duration_months": 11,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-11-30"
+    },
+    "flags": [
+      "notice_asymmetry"
+    ]
+  },
+  "case18_12_months": {
+    "fields": {
+      "landlord": "Asha Bhat",
+      "tenant": "Rohan Shetty",
+      "rent_inr": 26000,
+      "deposit_inr": 78000,
+      "duration_months": 12,
+      "notice_days": 30,
+      "escalation_pct": 5,
+      "stamp_attached": true,
+      "both_signed": true,
+      "start_date": "2026-01-01",
+      "end_date": "2026-12-31"
+    },
+    "flags": [
+      "duration_over_11_months_no_registration"
+    ]
+  }
+}

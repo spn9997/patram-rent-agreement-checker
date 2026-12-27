@@ -1,0 +1,409 @@
+{
+  "description": "Ground truth for 18 synthetic rent agreements. All persons/addresses fictional.",
+  "fields_scored": [
+    "landlord",
+    "tenant",
+    "rent_inr",
+    "deposit_inr",
+    "duration_months",
+    "notice_days",
+    "escalation_pct",
+    "stamp_attached",
+    "both_signed",
+    "start_date",
+    "end_date"
+  ],
+  "cases": [
+    {
+      "case_id": "case01_clean",
+      "variant": "Clean baseline",
+      "file": "agreements/case01_clean.txt",
+      "fields": {
+        "landlord": "Anita Rao",
+        "tenant": "Rahul Menon",
+        "property": "Flat 4B, Lake View Apartments, Kochi",
+        "rent_inr": 25000,
+        "deposit_inr": 75000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": []
+    },
+    {
+      "case_id": "case02_missing_signature",
+      "variant": "Missing tenant signature",
+      "file": "agreements/case02_missing_signature.txt",
+      "fields": {
+        "landlord": "Vikram Shah",
+        "tenant": "Priya Nair",
+        "property": "House 12, MG Road, Bengaluru",
+        "rent_inr": 32000,
+        "deposit_inr": 96000,
+        "duration_months": 11,
+        "notice_days": 60,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": false,
+        "start_date": "2026-02-01",
+        "end_date": "2026-12-31"
+      },
+      "expected_flags": [
+        "missing_signature"
+      ]
+    },
+    {
+      "case_id": "case03_missing_stamp",
+      "variant": "Missing stamp paper",
+      "file": "agreements/case03_missing_stamp.txt",
+      "fields": {
+        "landlord": "Sunita Iyer",
+        "tenant": "Arjun Pillai",
+        "property": "Flat 9A, Sea Breeze, Chennai",
+        "rent_inr": 28000,
+        "deposit_inr": 56000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 0,
+        "stamp_attached": false,
+        "both_signed": true,
+        "start_date": "2026-01-15",
+        "end_date": "2026-12-14"
+      },
+      "expected_flags": [
+        "missing_stamp"
+      ]
+    },
+    {
+      "case_id": "case04_words_figures_mismatch",
+      "variant": "Rent words vs figures mismatch",
+      "file": "agreements/case04_words_figures_mismatch.txt",
+      "fields": {
+        "landlord": "Kiran Reddy",
+        "tenant": "Meera Joshi",
+        "property": "Flat 2C, Palm Grove, Hyderabad",
+        "rent_inr": 30000,
+        "deposit_inr": 90000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-03-01",
+        "end_date": "2027-01-31"
+      },
+      "expected_flags": [
+        "rent_words_figures_mismatch"
+      ]
+    },
+    {
+      "case_id": "case05_24_months",
+      "variant": "24-month duration, no registration note",
+      "file": "agreements/case05_24_months.txt",
+      "fields": {
+        "landlord": "Deepak Verma",
+        "tenant": "Sana Khan",
+        "property": "Shop 7, City Centre, Pune",
+        "rent_inr": 45000,
+        "deposit_inr": 135000,
+        "duration_months": 24,
+        "notice_days": 90,
+        "escalation_pct": 8,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2027-12-31"
+      },
+      "expected_flags": [
+        "duration_over_11_months_no_registration"
+      ]
+    },
+    {
+      "case_id": "case06_no_notice",
+      "variant": "Notice period absent",
+      "file": "agreements/case06_no_notice.txt",
+      "fields": {
+        "landlord": "Lakshmi Das",
+        "tenant": "Nikhil Bose",
+        "property": "Flat 6D, Riverbend, Kolkata",
+        "rent_inr": 22000,
+        "deposit_inr": 44000,
+        "duration_months": 11,
+        "notice_days": null,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-04-01",
+        "end_date": "2027-02-28"
+      },
+      "expected_flags": [
+        "missing_notice_period"
+      ]
+    },
+    {
+      "case_id": "case07_no_escalation",
+      "variant": "Escalation absent",
+      "file": "agreements/case07_no_escalation.txt",
+      "fields": {
+        "landlord": "Manoj Gupta",
+        "tenant": "Divya Singh",
+        "property": "Flat 3A, Green Heights, Delhi",
+        "rent_inr": 35000,
+        "deposit_inr": 105000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": null,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": [
+        "missing_escalation_clause"
+      ]
+    },
+    {
+      "case_id": "case08_handwritten_amendment",
+      "variant": "Handwritten amendment",
+      "file": "agreements/case08_handwritten_amendment.txt",
+      "fields": {
+        "landlord": "Ramesh Patil",
+        "tenant": "Kavya Rao",
+        "property": "Flat 8B, Hillcrest, Mumbai",
+        "rent_inr": 50000,
+        "deposit_inr": 150000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-02-01",
+        "end_date": "2026-12-31"
+      },
+      "expected_flags": [
+        "handwritten_amendment_single_initial"
+      ]
+    },
+    {
+      "case_id": "case09_low_quality_scan",
+      "variant": "Low-quality scan / rotation note",
+      "file": "agreements/case09_low_quality_scan.txt",
+      "fields": {
+        "landlord": "Farah Ali",
+        "tenant": "Joseph Thomas",
+        "property": "House 21, Beach Road, Kozhikode",
+        "rent_inr": 18000,
+        "deposit_inr": 36000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": [
+        "low_quality_scan"
+      ]
+    },
+    {
+      "case_id": "case10_malayalam_mixed",
+      "variant": "Malayalam mixed text",
+      "file": "agreements/case10_malayalam_mixed.txt",
+      "fields": {
+        "landlord": "Bindu Nair",
+        "tenant": "Anoop Kumar",
+        "property": "Flat 5A, Canal View, Kochi",
+        "rent_inr": 20000,
+        "deposit_inr": 60000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": []
+    },
+    {
+      "case_id": "case11_hindi_mixed",
+      "variant": "Hindi mixed text",
+      "file": "agreements/case11_hindi_mixed.txt",
+      "fields": {
+        "landlord": "Rajesh Kumar",
+        "tenant": "Pooja Sharma",
+        "property": "Flat 7C, Shanti Nagar, Jaipur",
+        "rent_inr": 16000,
+        "deposit_inr": 32000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": []
+    },
+    {
+      "case_id": "case12_expired",
+      "variant": "Expired agreement",
+      "file": "agreements/case12_expired.txt",
+      "fields": {
+        "landlord": "Geeta Menon",
+        "tenant": "Varun Das",
+        "property": "Flat 1B, Lotus Enclave, Kochi",
+        "rent_inr": 24000,
+        "deposit_inr": 72000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2024-01-01",
+        "end_date": "2024-11-30"
+      },
+      "expected_flags": [
+        "expired_agreement"
+      ]
+    },
+    {
+      "case_id": "case13_swapped_parties",
+      "variant": "Parties swapped in clause",
+      "file": "agreements/case13_swapped_parties.txt",
+      "fields": {
+        "landlord": "Harish Rao",
+        "tenant": "Neha Kapoor",
+        "property": "Flat 10A, Skyline, Gurugram",
+        "rent_inr": 40000,
+        "deposit_inr": 120000,
+        "duration_months": 11,
+        "notice_days": 60,
+        "escalation_pct": 7,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": [
+        "party_role_inconsistency"
+      ]
+    },
+    {
+      "case_id": "case14_blank_fields",
+      "variant": "Blank rent/deposit fields",
+      "file": "agreements/case14_blank_fields.txt",
+      "fields": {
+        "landlord": "Imran Sheikh",
+        "tenant": "Ritu Malhotra",
+        "property": "Flat 4D, Rosewood, Lucknow",
+        "rent_inr": null,
+        "deposit_inr": null,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": [
+        "blank_rent",
+        "blank_deposit"
+      ]
+    },
+    {
+      "case_id": "case15_contradictory_dates",
+      "variant": "Contradictory dates",
+      "file": "agreements/case15_contradictory_dates.txt",
+      "fields": {
+        "landlord": "Suresh Nair",
+        "tenant": "Anjali Pillai",
+        "property": "House 3, Temple Road, Thrissur",
+        "rent_inr": 21000,
+        "deposit_inr": 63000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-06-01",
+        "end_date": "2026-05-31"
+      },
+      "expected_flags": [
+        "date_inconsistency"
+      ]
+    },
+    {
+      "case_id": "case16_deposit_high",
+      "variant": "Deposit above 3x rent cap",
+      "file": "agreements/case16_deposit_high.txt",
+      "fields": {
+        "landlord": "Naveen Chandra",
+        "tenant": "Shreya Iyer",
+        "property": "Flat 12B, Marina Bay, Chennai",
+        "rent_inr": 30000,
+        "deposit_inr": 180000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": [
+        "deposit_above_3x_rent"
+      ]
+    },
+    {
+      "case_id": "case17_notice_asymmetry",
+      "variant": "Notice asymmetry",
+      "file": "agreements/case17_notice_asymmetry.txt",
+      "fields": {
+        "landlord": "Prakash Jha",
+        "tenant": "Tanvi Desai",
+        "property": "Flat 6A, Orchid Park, Ahmedabad",
+        "rent_inr": 27000,
+        "deposit_inr": 81000,
+        "duration_months": 11,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-11-30"
+      },
+      "expected_flags": [
+        "notice_asymmetry"
+      ]
+    },
+    {
+      "case_id": "case18_12_months",
+      "variant": "12-month duration",
+      "file": "agreements/case18_12_months.txt",
+      "fields": {
+        "landlord": "Asha Bhat",
+        "tenant": "Rohan Shetty",
+        "property": "Flat 9C, Coral Heights, Mangaluru",
+        "rent_inr": 26000,
+        "deposit_inr": 78000,
+        "duration_months": 12,
+        "notice_days": 30,
+        "escalation_pct": 5,
+        "stamp_attached": true,
+        "both_signed": true,
+        "start_date": "2026-01-01",
+        "end_date": "2026-12-31"
+      },
+      "expected_flags": [
+        "duration_over_11_months_no_registration"
+      ]
+    }
+  ]
+}

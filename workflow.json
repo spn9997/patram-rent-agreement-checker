@@ -1,0 +1,130 @@
+{
+  "constraint": "Patram does all document reading. No other model reads the document.",
+  "edges": [
+    [
+      "upload",
+      "patram_read"
+    ],
+    [
+      "patram_read",
+      "validate"
+    ],
+    [
+      "validate",
+      "summarize"
+    ],
+    [
+      "summarize",
+      "output"
+    ]
+  ],
+  "evaluation": "Run all 18 agreements/ cases through patram_read+validate, save predictions.json in harness format, score with: python3 evaluate.py predictions.json",
+  "input": {
+    "description": "Rent agreement scan/PDF, English or mixed Malayalam/Hindi",
+    "formats": [
+      "pdf",
+      "jpg",
+      "png"
+    ],
+    "type": "file"
+  },
+  "name": "Paperwork on autopilot — Indian rent agreement checker",
+  "nodes": [
+    {
+      "id": "upload",
+      "label": "Upload agreement",
+      "type": "input"
+    },
+    {
+      "id": "patram_read",
+      "label": "Patram reads document",
+      "prompt": "Read this Indian rent agreement carefully, including handwritten notes, stamps, signatures and any Malayalam/Hindi text. Extract ONLY what is present; use null for anything absent or illegible, never guess. Return JSON with keys: landlord, tenant, property, rent_inr, rent_in_words, deposit_inr, duration_months, notice_days, landlord_notice_days, tenant_notice_days, escalation_pct, stamp_attached (bool), both_signed (bool), start_date, end_date, handwritten_notes, mixed_language_text, illegible_sections, role_inconsistencies. Quote the exact clause text supporting each field in an 'evidence' object.",
+      "type": "patram_vision"
+    },
+    {
+      "id": "validate",
+      "label": "Deterministic risk rules",
+      "rules": [
+        {
+          "flag": "missing_stamp",
+          "when": "stamp_attached == false"
+        },
+        {
+          "flag": "missing_signature",
+          "when": "both_signed == false"
+        },
+        {
+          "flag": "blank_rent / blank_deposit",
+          "when": "rent_inr or deposit_inr is null"
+        },
+        {
+          "flag": "missing_notice_period",
+          "when": "notice_days is null"
+        },
+        {
+          "flag": "missing_escalation_clause",
+          "when": "escalation_pct is null"
+        },
+        {
+          "flag": "deposit_above_3x_rent",
+          "when": "deposit_inr > 3 * rent_inr"
+        },
+        {
+          "flag": "duration_over_11_months_no_registration",
+          "when": "duration_months > 11 and no registration clause in evidence"
+        },
+        {
+          "flag": "date_inconsistency",
+          "when": "end_date < start_date"
+        },
+        {
+          "flag": "expired_agreement",
+          "when": "end_date < today"
+        },
+        {
+          "flag": "rent_words_figures_mismatch",
+          "when": "rent_in_words value != rent_inr"
+        },
+        {
+          "flag": "notice_asymmetry",
+          "when": "landlord_notice_days != tenant_notice_days"
+        },
+        {
+          "flag": "handwritten_amendment_single_initial",
+          "when": "handwritten_notes present without both initials"
+        },
+        {
+          "flag": "party_role_inconsistency",
+          "when": "role_inconsistencies non-empty"
+        },
+        {
+          "flag": "low_quality_scan",
+          "when": "illegible_sections non-empty"
+        }
+      ],
+      "type": "rules_engine"
+    },
+    {
+      "id": "summarize",
+      "label": "Plain-language summary",
+      "prompt": "Using only the extracted JSON and flags, write a plain-language summary in English and Malayalam: what you pay, for how long, notice terms, and each risk flag in one sentence a first-time tenant understands. Do not add facts not in the JSON. This is document checking, not legal advice; say so.",
+      "type": "patram_text"
+    },
+    {
+      "format": {
+        "evidence": "object",
+        "fields": "object",
+        "flags": [
+          "string"
+        ],
+        "summary_en": "string",
+        "summary_ml": "string"
+      },
+      "id": "output",
+      "label": "Checklist + JSON",
+      "type": "output"
+    }
+  ],
+  "notes": "Built and run in BharatGen Playground 27 Dec 2026 (18 cases, 9,710 credits left). English summary measured correct on case04; Malayalam summary attempted, output garbled/unusable — reported as failure, not claimed working. Synthetic documents only.",
+  "track": "Patram Innovision Hackathon, Track 1"
+}
